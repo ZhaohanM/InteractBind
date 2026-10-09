@@ -63,6 +63,29 @@ residues. `BRHR@K` counts a prediction as correct when at least one of the
 Top-`K` predicted residues is a true binding-site residue; higher values indicate
 better localisation.
 
+Additional residue-level metrics complement `BRHR` by measuring prediction
+precision, binding-site coverage, and ranking quality:
+
+| Metric | Definition | Interpretation |
+| --- | --- | --- |
+| **Precision** | `TP / (TP + FP)` | Fraction of predicted binding residues that are true binding-site residues. |
+| **Recall** | `TP / (TP + FN)` | Fraction of true binding-site residues recovered by the model. |
+| **mAP (Mean Average Precision)** | Mean per-pair Average Precision (AP) across eligible protein-ligand pairs. | Quality of the full residue ranking, rewarding true binding residues ranked near the top. |
+
+For Precision and Recall, define the predicted residue set using a reported
+score threshold or Top-`K` cutoff, and use the same protocol across models.
+Here, `TP`, `FP`, and `FN` are residue-level counts against the corresponding
+binding-site fingerprint. Calculate Precision and Recall per pair, then report
+their means; an empty predicted set has Precision and Recall of zero.
+
+For mAP, rank all valid protein residues by predicted binding-site score,
+excluding padding. Per-pair AP is the mean of `Precision@k` at ranks `k` occupied
+by true binding-site residues. Evaluate these localisation metrics on positive
+pairs with at least one annotated binding residue in the evaluated channel,
+and report the number of eligible pairs. Report results separately for
+`Overall_binding_site` and each supported interaction type; pairs with no
+annotated residues in a channel are excluded from that channel's means.
+
 > [!NOTE]
 > InteractBind is intended to support new evaluation metrics for residue-level localisation, interaction-type correctness, and atom-residue contact fidelity. We welcome new metric designs and will continue updating the benchmark protocol.
 
