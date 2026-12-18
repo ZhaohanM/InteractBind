@@ -30,14 +30,14 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:0;height:2px;bord
 #menu{display:none}
 #overview{background:linear-gradient(180deg,#f8fcfb,#fff 88%)}
 .hero{text-align:center;position:relative;isolation:isolate;padding:clamp(32px,3.45vw,55px) 0 clamp(30px,3.1vw,50px)}
-#waves{position:absolute;width:100%;height:120%;inset:0;z-index:-1;stroke-width:.85;pointer-events:none}
+#waves{position:absolute;width:100%;height:120%;inset:0;z-index:-1;mask-image:linear-gradient(to right,#000,transparent 32%,transparent 68%,#000);stroke-width:.85;pointer-events:none}
 .award{font-size:14px;letter-spacing:1.15px;font-weight:650;color:#007b68;gap:5px;justify-content:center}
 .award svg{width:21px;height:25px;fill:currentColor;stroke:none}
 .award svg:last-child{transform:scaleX(-1)}
 h1,h2,h3,p,figure,dd,pre{margin:0}
-h1{font-size:clamp(70px,7.35vw,108px);font-weight:650;letter-spacing:-.069em;line-height:1.04;margin:11px 0 16px;color:#102e2b}
+h1{font-size:clamp(70px,7.35vw,108px);font-weight:650;letter-spacing:-.045em;line-height:1.04;margin:11px 0 16px;color:#102e2b}
 h1 span{color:#008773;background:linear-gradient(115deg,#007765,#14af95);background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{max-width:810px;margin:auto;text-wrap:balance;letter-spacing:-.015em;font-size:clamp(18px,1.41vw,21px);line-height:1.52;color:#475b59}
+.hero p{max-width:795px;margin:auto;text-wrap:pretty;letter-spacing:-.015em;font-size:clamp(18px,1.41vw,20px);line-height:1.52;color:#475b59}
 .hero p strong{color:#173531}
 .actions{justify-content:center;gap:13px;margin-top:25px}
 #explorer{--height:clamp(252px,22.1vw,310px);position:relative;isolation:isolate;border:1px solid #d4e5e0;background-color:#fff;border-radius:22px;box-shadow:0 8px 32px #16494007,0 2px 4px #16494004;padding:16px 1.65% 23px}
@@ -107,7 +107,7 @@ section:not(#overview){padding:90px 0}
 .split{display:grid;grid-template-columns: .85fr 1.25fr;gap:8%;align-items:start}
 .split>*{min-width:0}
 .kicker,.small{color:var(--green);font-weight:600;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:15px}
-h2{font-size:clamp(36px,3.33vw,52px);line-height:1.09;letter-spacing:-.048em;font-weight:600;margin-bottom:24px}
+h2{font-size:clamp(36px,3.33vw,52px);line-height:1.09;letter-spacing:-.035em;font-weight:600;margin-bottom:24px}
 h3{font-size:22px;letter-spacing:-.03em;line-height:1.35;font-weight:600}
 .split p,dialog p{color:#48605b;font-size:17px;line-height:1.65;margin-bottom:19px}
 b{color:#14342f}
@@ -261,3 +261,17 @@ dialog form{position:absolute;right:20px;top:12px;font-size:30px}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
 
+
+@media(min-width:851px) and (max-height:885px){
+  :root{--bar:64px}
+  .hero{padding:clamp(20px,3.4vh,34px) 0 clamp(22px,3.4vh,32px)}
+  .hero h1{font-size:clamp(68px,10.4vh,92px);margin:7px 0 12px}
+  .hero p{font-size:18px;max-width:825px;line-height:1.47;text-wrap:balance}
+  .actions{margin-top:20px}
+  .actions .btn{height:44px}
+  #explorer{--height:min(23vw,35vh);padding-block:12px 19px}
+}
+@media(min-width:1101px) and (max-height:885px){
+  .layers{width:calc(var(--height) * 1.26)}
+  .channels button{font-size:clamp(13px,1.96vh,15px)}
+}

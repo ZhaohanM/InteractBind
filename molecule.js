@@ -86,9 +86,9 @@ function molecule(canvas, data) {
       uniform mat3 rot;
       uniform vec2 size;
       uniform vec3 focus;
-      uniform float ligand;
-      varying vec3 N,C;
-      varying float depth;
+      uniform mediump float ligand;
+      varying mediump vec3 N,C;
+      varying mediump float depth;
       void main(){
         vec3 p=rot*((pos-focus)*(1.+ligand*.34)+focus);
         N=rot*normal;
@@ -98,9 +98,9 @@ function molecule(canvas, data) {
       }`);
     shader(gl.FRAGMENT_SHADER,`
       precision mediump float;
-      varying vec3 N,C;
-      varying float depth;
-      uniform float ligand;
+      varying mediump vec3 N,C;
+      varying mediump float depth;
+      uniform mediump float ligand;
       void main(){
         vec3 n=normalize(N);
         vec3 l=normalize(vec3(-.36,.74,.61));
