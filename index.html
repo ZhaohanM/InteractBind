@@ -7,7 +7,7 @@
   <title>InteractBind · Protein–ligand benchmark</title>
   <meta name="description" content="Explore how protein–ligand complexes become interaction maps. Evaluate binding-site localisation and six types of non-covalent interactions with InteractBind.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="structure.js"></script>
   <script defer src="molecule.js?v=2"></script>
   <script defer src="app.js?v=3"></script>
@@ -45,6 +45,22 @@
       <div class="wrap">
         <div class="award"><svg viewBox="0 0 25 30" aria-hidden="true"><g id="laurel"><path d="M23 28Q2 22 9 5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M9 8Q8 3 14 1Q14 6 9 8M8 14Q4 13 4 6Q9 9 8 14M8 15Q9 9 15 8Q13 14 8 15M11 21Q4 20 2 14Q9 15 11 21M12 21Q10 15 16 14Q16 18 12 21M17 26Q10 28 6 22Q14 21 17 26M18 26Q13 22 19 19Q21 22 18 26"/></g></svg>ICLR 2027<svg viewBox="0 0 25 30" aria-hidden="true"><use href="#laurel"/></svg></div>
         <h1>Interact<span>Bind</span></h1>
+        <ul class="byline" aria-label="Authors">
+          <li title="Harvard Medical School, University of Glasgow"><a href="https://zhaohanm.github.io/" target="_blank" rel="noopener">Zhaohan Meng</a><sup>1,2</sup></li>
+          <li title="Institute of Science Tokyo">Zhen Bai<sup>4</sup></li>
+          <li title="University of Glasgow, Cancer Research UK Scotland Institute">Ke Yuan<sup>2,5</sup></li>
+          <li title="University of Glasgow">Iadh Ounis<sup>2</sup></li>
+          <li title="University of Glasgow, University of Cambridge">Zaiqiao Meng<sup>2,3</sup></li>
+          <li title="Harvard Medical School">Hao Xu<sup>1</sup></li>
+          <li title="Harvard Medical School">Joseph Loscalzo<sup>1</sup></li>
+        </ul>
+        <ol class="affiliations" aria-label="Author affiliations">
+          <li><a href="https://hms.harvard.edu/" target="_blank" rel="noopener" title="Harvard Medical School"><sup>1</sup><img src="assets/hms.png" alt="Harvard Medical School"></a></li>
+          <li><a href="https://www.gla.ac.uk/" target="_blank" rel="noopener" title="University of Glasgow"><sup>2</sup><span class="glasgow"><img src="assets/glasgow.svg" alt="University of Glasgow"></span></a></li>
+          <li><a href="https://www.cam.ac.uk/" target="_blank" rel="noopener" title="University of Cambridge"><sup>3</sup><img src="assets/cambridge.png" alt="University of Cambridge"></a></li>
+          <li><a href="https://www.isct.ac.jp/en/001/about" target="_blank" rel="noopener" title="Tokyo Institute of Technology · now part of Institute of Science Tokyo"><sup>4</sup><img src="assets/tokyo-tech.svg" alt="Tokyo Institute of Technology"></a></li>
+          <li><a href="https://www.crukscotlandinstitute.ac.uk/" target="_blank" rel="noopener" title="Cancer Research UK Scotland Institute"><sup>5</sup><img src="assets/cruk.png" alt="Cancer Research UK Scotland Institute"></a></li>
+        </ol>
         <p><strong>InteractBind</strong> introduces a new evaluation paradigm for <span>protein–ligand</span> modelling, enabling <span>fine-grained</span> assessment of <span>binding-site</span> localisation and <span>non-covalent</span> <span>interaction-type</span> prediction.</p>
         <div class="actions">
           <a class="btn primary" href="https://huggingface.co/datasets/Zhaohan-Meng/InteractBind" target="_blank" rel="noopener"><svg><use href="#db"/></svg>Get dataset<svg class="out"><use href="#arrow"/></svg></a>
@@ -102,29 +118,35 @@
     </dl>
   </section>
   <section id="benchmark" class="stripe">
-    <div class="wrap split">
-      <div>
-        <div class="kicker">Benchmark</div>
-        <h2>Can a model locate<br> the binding site?</h2>
-        <p>In the in-distribution evaluation, FusionDTI scored <b>98.3% AUROC</b> for binary binding prediction. Its highest-ranked residue matched a binding site in just <b>21.6%</b> of eligible complexes.</p>
-        <p>BRHR@K measures how often at least one of the top K residues hits an annotated site. Evaluate the overall site and each interaction type separately.</p>
-        <a class="inline" href="https://arxiv.org/html/2605.24045v1#S4.SS1" target="_blank" rel="noopener">See the evaluation protocol and results <svg class="out"><use href="#arrow"/></svg></a>
+    <div class="wrap">
+      <div class="kicker">Benchmark</div>
+      <div class="split benchmark-intro">
+        <h2>Can a model locate the binding site?</h2>
+        <p>FusionDTI achieved <b>84.0% AUROC</b> for binary binding prediction. Its highest-ranked residue was a binding residue in <b>19.2%</b> of eligible complexes (BRHR@1).</p>
       </div>
-      <div class="results">
-        <div class="table-head"><h3>In-distribution results</h3><span>Table 2 · Mean (%)</span></div>
-        <table>
-          <thead><tr><th>Model</th><th>AUROC</th><th>BRHR@1</th><th>BRHR@3</th><th>BRHR@5</th></tr></thead>
+      <span class="scroll-hint">Scroll horizontally to compare all eight metrics <span aria-hidden="true">→</span></span>
+      <div class="results" tabindex="0" role="region" aria-label="Benchmark results by model and task">
+        <table aria-label="Binary binding prediction and binding-site localisation scores">
+          <colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="colgroup" colspan="4">Binary binding prediction</th><th scope="colgroup" colspan="4">Binding-site localisation</th></tr>
+            <tr><th scope="col">Model</th><th scope="col">AUROC</th><th scope="col">AUPRC</th><th scope="col">MCC</th><th scope="col">F1</th><th scope="col">BRHR@1</th><th scope="col">Precision@5</th><th scope="col">Recall@5</th><th scope="col">MAP</th></tr>
+          </thead>
           <tbody>
-            <tr><th>FusionDTI</th><td>98.3</td><td>21.6</td><td>29.6</td><td>35.6</td></tr>
-            <tr><th>GraphBAN</th><td>97.8</td><td>16.1</td><td>22.9</td><td>30.4</td></tr>
-            <tr><th>DrugBAN</th><td>97.6</td><td>15.7</td><td>23.9</td><td>31.4</td></tr>
-            <tr><th>CAT-DTI</th><td>96.8</td><td>11.3</td><td>18.2</td><td>22.1</td></tr>
-            <tr><th>MolTrans</th><td>95.1</td><td>10.9</td><td>17.7</td><td>22.4</td></tr>
-            <tr><th>TransformerCPI</th><td>95.4</td><td>10.9</td><td>16.7</td><td>21.7</td></tr>
-            <tr><th>HyperAttentionDTI</th><td>95.5</td><td>10.8</td><td>17.7</td><td>22.2</td></tr>
-            <tr><th>PerceiverCPI</th><td>96.9</td><td>10.6</td><td>13.9</td><td>19.9</td></tr>
+            <tr><th scope="row">MolTrans</th><td>77.5</td><td>32.4</td><td>21.7</td><td>17.2</td><td>10.3</td><td>4.7</td><td>1.3</td><td>9.5</td></tr>
+            <tr><th scope="row">TransformerCPI</th><td>76.0</td><td>32.8</td><td>21.0</td><td>16.0</td><td>9.8</td><td>4.6</td><td>1.4</td><td>8.9</td></tr>
+            <tr><th scope="row">HyperAttentionDTI</th><td>79.5</td><td>35.1</td><td>20.2</td><td>18.1</td><td>11.4</td><td>4.5</td><td>2.0</td><td>9.7</td></tr>
+            <tr><th scope="row">PerceiverCPI</th><td>78.1</td><td>37.9</td><td>21.8</td><td>18.6</td><td>9.5</td><td>4.1</td><td>1.4</td><td>9.0</td></tr>
+            <tr><th scope="row">CAT-DTI</th><td>80.3</td><td>36.9</td><td>23.4</td><td>18.5</td><td>12.8</td><td>4.7</td><td>1.2</td><td>8.6</td></tr>
+            <tr><th scope="row">DrugBAN</th><td>81.7</td><td>38.0</td><td>25.9</td><td>20.3</td><td>15.6</td><td>7.2</td><td>1.9</td><td>10.1</td></tr>
+            <tr><th scope="row">GraphBAN</th><td>82.3</td><td>38.5</td><td>25.1</td><td>20.4</td><td>16.4</td><td>6.5</td><td>1.9</td><td>9.7</td></tr>
+            <tr class="leader"><th scope="row">FusionDTI</th><td>84.0</td><td>40.9</td><td>26.9</td><td>23.4</td><td>19.2</td><td>7.4</td><td>2.4</td><td>11.0</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="score-note">
+        <span>Scores are shown as percentages. BRHR@1 measures the binding residue hit rate at rank 1.</span>
+        <a class="inline" href="https://github.com/ZhaohanM/InteractBind#supported-tasks-and-metrics" target="_blank" rel="noopener">Metric definitions <svg class="out"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
